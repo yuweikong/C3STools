@@ -115,5 +115,6 @@ def render_catalog_markdown(catalog: Catalog) -> str:
 
 def write_catalog_markdown(catalog: Catalog, out_path: Path) -> Path:
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(render_catalog_markdown(catalog), encoding="utf-8", newline="\n")
+    with out_path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(render_catalog_markdown(catalog))
     return out_path
