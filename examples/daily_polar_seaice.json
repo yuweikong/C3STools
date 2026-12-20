@@ -1,0 +1,34 @@
+{
+  "schema": "c3stools-spec/v1",
+  "description": "Daily Arctic SST, sea ice cover, and atmospheric forcing for 2024-2025 (24h lead steps)",
+  "defaults": {
+    "centres": "ecmwf,cmcc",
+    "years": "2024-2025",
+    "months": "5,11",
+    "system_policy": "consistent",
+    "area": "90,-180,55,180",
+    "layout": "centre"
+  },
+  "jobs": [
+    {
+      "name": "daily-ocean-surface",
+      "preset": "daily-ocean-surface",
+      "lead_hours": "24-720:24",
+      "init_days": "auto"
+    },
+    {
+      "name": "daily-surface-forcing",
+      "stream": "daily-single",
+      "vars": "t2m,msl,u10,v10",
+      "lead_hours": "24-720:24",
+      "init_days": "auto"
+    },
+    {
+      "name": "daily-z500",
+      "stream": "daily-pressure",
+      "vars": "z500",
+      "lead_hours": "24-720:24",
+      "init_days": "auto"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c3stools"
+version = "1.0.0"
+description = "Offline-first, constraint-verified Copernicus C3S seasonal forecast downloader and catalog toolkit"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+keywords = [
+    "copernicus",
+    "cds",
+    "c3s",
+    "seasonal-forecast",
+    "climate",
+    "meteorology",
+    "grib",
+    "netcdf",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Atmospheric Science",
+]
+dependencies = [
+    "cdsapi>=0.7.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+c3s = "c3stools.cli:main"
+c3stools = "c3stools.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yuweikong/C3STools"
+Repository = "https://github.com/yuweikong/C3STools"
+Issues = "https://github.com/yuweikong/C3STools/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c3stools = ["data/*.json.gz", "data/constraints/*.json.gz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

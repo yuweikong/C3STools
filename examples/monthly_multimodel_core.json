@@ -1,0 +1,30 @@
+{
+  "schema": "c3stools-spec/v1",
+  "description": "Multi-model monthly atmosphere + pressure + ocean seasonal forecast benchmark (2017-2025)",
+  "defaults": {
+    "centres": "ecmwf,cmcc,dwd,meteo_france,ukmo",
+    "years": "2017-2025",
+    "months": "1-12",
+    "system_policy": "consistent",
+    "layout": "centre",
+    "bundle": "month"
+  },
+  "jobs": [
+    {
+      "name": "single-level-core-ensmean",
+      "preset": "monthly-core-ensmean"
+    },
+    {
+      "name": "pressure-level-circulation-ensmean",
+      "stream": "monthly-pressure",
+      "vars": "z,t,u,v",
+      "levels": "500,850",
+      "products": "ensemble_mean",
+      "lead_months": "1-6"
+    },
+    {
+      "name": "ocean-core",
+      "preset": "monthly-ocean-core"
+    }
+  ]
+}
